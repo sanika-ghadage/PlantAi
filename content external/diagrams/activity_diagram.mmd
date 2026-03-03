@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> WebpageOpen
+    WebpageOpen --> UploadImage: User selects 'Upload'
+    
+    state "Image Processing" as IP {
+        UploadImage --> Preprocessing: Convert to format/size
+        Preprocessing --> FeatureExtraction: Extract Visual Features
+    }
+    
+    IP --> ModelPrediction: Feed to Ensemble Model
+    
+    state "Decision Logic" as DL {
+        ModelPrediction --> AnalyzeOutput
+        AnalyzeOutput --> Healthy
+        AnalyzeOutput --> Diseased: Confidence > Threshold
+    }
+    
+    Healthy --> DisplayResult
+    Diseased --> CalculateSeverity: Analyze infected region
+    CalculateSeverity --> FetchRemedies
+    FetchRemedies --> DisplayResult
+    
+    DisplayResult --> [*]

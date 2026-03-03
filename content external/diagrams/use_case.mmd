@@ -1,0 +1,21 @@
+usecaseDiagram
+    actor "Farmer / User" as User
+    package "PlantAI System" {
+        usecase "Upload Leaf Image" as UC1
+        usecase "View Prediction Results" as UC2
+        usecase "View Severity & Remedies" as UC3
+        usecase "Batch Analysis" as UC4
+        
+        usecase "Process Image" as SC1
+        usecase "AI Disease Prediction" as SC2
+        usecase "Save History to DB" as SC3
+    }
+
+    User --> UC1
+    User --> UC4
+    
+    UC1 ..> SC1 : includes
+    SC1 ..> SC2 : inputs
+    SC2 --> UC2 : returns result
+    UC2 ..> UC3 : includes
+    SC2 ..> SC3 : logs data

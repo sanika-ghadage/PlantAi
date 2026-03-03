@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantAI Diagrams</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .diagram-container { border: 1px solid #ccc; padding: 20px; margin-bottom: 30px; border-radius: 8px; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>PlantAI System Diagrams</h1>
+
+    <div class="diagram-container">
+        <h2>1. Gantt Chart</h2>
+        <div class="mermaid">
+gantt
+    title PlantAI Project Timeline
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+
+    section User Phases
+    Initiation          :done,    des1, 2025-08-01, 10d
+    Dataset Preparation :done,    des2, 2025-08-11, 15d
+    
+    section Development
+    Model Development   :active,  des3, 2025-08-20, 45d
+    Backend Development :         des4, 2025-09-15, 30d
+    Database Setup      :         des5, 2025-10-10, 10d
+    Frontend Development:         des6, 2025-10-15, 30d
+    
+    section Finalization
+    Deployment          :         des7, 2025-11-15, 15d
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>2. Use Case Diagram</h2>
+        <div class="mermaid">
+usecaseDiagram
+    actor "Farmer / User" as User
+    package "PlantAI System" {
+        usecase "Upload Leaf Image" as UC1
+        usecase "View Prediction Results" as UC2
+        usecase "View Severity & Remedies" as UC3
+        usecase "Batch Analysis" as UC4
+        
+        usecase "Process Image" as SC1
+        usecase "AI Disease Prediction" as SC2
+        usecase "Save History to DB" as SC3
+    }
+
+    User --> UC1
+    User --> UC4
+    
+    UC1 ..> SC1 : includes
+    SC1 ..> SC2 : inputs
+    SC2 --> UC2 : returns result
+    UC2 ..> UC3 : includes
+    SC2 ..> SC3 : logs data
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>3. Flow Chart</h2>
+        <div class="mermaid">
+flowchart TD
+    Start([Start]) --> Upload[User Uploads Leaf Image]
+    Upload --> Preprocess[Image Pre-processing\n(Resize, Normalize)]
+    Preprocess --> Model[Deep Learning Model Prediction]
+    Model --> Check{Is Leaf Healthy?}
+    
+    Check -- Yes --> Healthy[Return Result: Healthy\n(No Action Needed)]
+    Check -- No --> Disease[Identify Disease Type]
+    
+    Disease --> Damage[Calculate Damage Severity %]
+    Damage --> Est[Estimate Economic Impact]
+    Est --> Remedy[Fetch Recommended Remedy]
+    
+    Remedy --> Output[Display:\n- Disease Name\n- Confidence Score\n- Severity\n- Remedies]
+    Healthy --> Output
+    
+    Output --> End([End])
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>4. Activity Diagram</h2>
+        <div class="mermaid">
+stateDiagram-v2
+    [*] --> WebpageOpen
+    WebpageOpen --> UploadImage: User selects 'Upload'
+    
+    state "Image Processing" as IP {
+        UploadImage --> Preprocessing: Convert to format/size
+        Preprocessing --> FeatureExtraction: Extract Visual Features
+    }
+    
+    IP --> ModelPrediction: Feed to Ensemble Model
+    
+    state "Decision Logic" as DL {
+        ModelPrediction --> AnalyzeOutput
+        AnalyzeOutput --> Healthy
+        AnalyzeOutput --> Diseased: Confidence > Threshold
+    }
+    
+    Healthy --> DisplayResult
+    Diseased --> CalculateSeverity: Analyze infected region
+    CalculateSeverity --> FetchRemedies
+    FetchRemedies --> DisplayResult
+    
+    DisplayResult --> [*]
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+flowchart TD
+    Start([Start]) --> Upload[User Uploads Leaf Image]
+    Upload --> Preprocess[Image Pre-processing\n(Resize, Normalize)]
+    Preprocess --> Model[Deep Learning Model Prediction]
+    Model --> Check{Is Leaf Healthy?}
+    
+    Check -- Yes --> Healthy[Return Result: Healthy\n(No Action Needed)]
+    Check -- No --> Disease[Identify Disease Type]
+    
+    Disease --> Damage[Calculate Damage Severity %]
+    Damage --> Est[Estimate Economic Impact]
+    Est --> Remedy[Fetch Recommended Remedy]
+    
+    Remedy --> Output[Display:\n- Disease Name\n- Confidence Score\n- Severity\n- Remedies]
+    Healthy --> Output
+    
+    Output --> End([End])
